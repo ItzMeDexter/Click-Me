@@ -1,0 +1,2372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CLICK ME</title>
+
+<style>
+:root{
+--bg:#030611;
+--navy:#09132d;
+--card:#0d1938;
+--line:#20345f;
+--blue:#286bff;
+--glow:#00d5ff;
+--purple:#9d4dff;
+--pink:#ff36b7;
+--green:#22d3a0;
+--text:#eaf1ff;
+--muted:#94a5ce;
+--err:#ff5a6e;
+}
+
+*{box-sizing:border-box}
+
+html{scroll-behavior:smooth}
+
+body{
+margin:0;
+font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+color:var(--text);
+background:
+radial-gradient(900px 450px at 80% -10%,#123a8b55,transparent),
+radial-gradient(700px 400px at 0% 50%,#5a16a522,transparent),
+var(--bg);
+min-height:100vh;
+line-height:1.5;
+overflow-x:hidden;
+}
+
+a{color:var(--glow);cursor:pointer;text-decoration:none}
+
+#rgbTop{
+position:fixed;
+top:0;
+left:0;
+right:0;
+height:3px;
+z-index:10000;
+background:linear-gradient(90deg,
+#ff1744,#ff9100,#ffee00,#00e676,
+#00e5ff,#2979ff,#d500f9,#ff1744);
+background-size:400% 100%;
+animation:rgbMove 5s linear infinite;
+}
+
+@keyframes rgbMove{
+0%{background-position:0% 50%}
+100%{background-position:400% 50%}
+}
+
+.wrap{
+max-width:1050px;
+margin:0 auto;
+padding:18px 14px 125px;
+animation:pageIn .5s ease both;
+}
+
+@keyframes pageIn{
+from{opacity:0;transform:translateY(12px)}
+to{opacity:1;transform:translateY(0)}
+}
+
+.page-enter{
+animation:pageIn .4s ease both
+}
+
+/* CHANNEL */
+
+.channel-bar{
+position:relative;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:10px;
+padding:12px 14px;
+margin:5px 0 22px;
+border:1px solid #234e83;
+border-radius:15px;
+background:linear-gradient(120deg,#0c1c40,#111038,#082d48);
+box-shadow:0 5px 25px #006bff20;
+overflow:hidden;
+}
+
+.channel-bar:before{
+content:"";
+position:absolute;
+inset:0;
+background:linear-gradient(100deg,transparent,#ffffff0b,transparent);
+transform:translateX(-100%);
+animation:shine 5s infinite;
+pointer-events:none;
+}
+
+@keyframes shine{
+to{transform:translateX(100%)}
+}
+
+.channel-info{
+display:flex;
+align-items:center;
+gap:10px;
+min-width:0;
+}
+
+.channel-icon{
+width:38px;
+height:38px;
+border-radius:12px;
+display:grid;
+place-items:center;
+background:linear-gradient(135deg,#087bff,#00c9ff);
+font-size:19px;
+box-shadow:0 0 18px #00b4ff55;
+flex-shrink:0;
+}
+
+.channel-text strong{
+display:block;
+font-size:13px;
+letter-spacing:.5px;
+}
+
+.channel-text small{
+display:block;
+font-size:10px;
+color:var(--muted);
+}
+
+.channel-btn{
+position:relative;
+z-index:1;
+white-space:nowrap;
+padding:9px 12px;
+border-radius:10px;
+font-size:11px;
+font-weight:800;
+color:white;
+background:linear-gradient(120deg,#087bff,#00b7d9);
+box-shadow:0 0 15px #00b4ff44;
+transition:.3s;
+}
+
+.channel-btn:hover{
+transform:scale(1.05);
+box-shadow:0 0 23px #00b4ff88;
+}
+
+/* NAVIGATION */
+
+#nav{
+position:fixed;
+left:0;
+right:0;
+bottom:0;
+z-index:9999;
+padding:8px 9px calc(9px + env(safe-area-inset-bottom));
+pointer-events:none;
+}
+
+.nav{
+position:relative;
+width:100%;
+max-width:850px;
+margin:auto;
+padding:8px;
+pointer-events:auto;
+border:1px solid #31517e;
+border-radius:23px;
+background:linear-gradient(145deg,#101d3df5,#050b20f7);
+backdrop-filter:blur(22px);
+-webkit-backdrop-filter:blur(22px);
+box-shadow:
+0 14px 45px #000b,
+0 0 25px #1f6bff28,
+inset 0 1px 0 #ffffff12;
+overflow:hidden;
+animation:navRise .65s cubic-bezier(.16,1,.3,1) both;
+}
+
+@keyframes navRise{
+from{opacity:0;transform:translateY(45px) scale(.94)}
+to{opacity:1;transform:translateY(0) scale(1)}
+}
+
+.nav:before{
+content:"";
+position:absolute;
+top:0;
+left:0;
+right:0;
+height:2px;
+background:linear-gradient(90deg,
+#ff1744,#ff9100,#ffee00,#00e676,
+#00e5ff,#2979ff,#d500f9,#ff1744);
+background-size:300% 100%;
+animation:rgbMove 6s linear infinite;
+}
+
+.nav-inner{
+display:grid;
+grid-template-columns:repeat(6,minmax(0,1fr));
+align-items:center;
+gap:4px;
+width:100%;
+}
+
+.nav-inner.guest{
+grid-template-columns:repeat(2,minmax(0,1fr));
+max-width:380px;
+margin:auto;
+}
+
+.nav-item{
+position:relative;
+min-width:0;
+min-height:65px;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+gap:5px;
+padding:7px 2px;
+border-radius:15px;
+color:#aebbd9;
+white-space:nowrap;
+transition:.3s ease;
+}
+
+.nav-icon{
+font-size:20px;
+line-height:1;
+transition:.3s ease;
+}
+
+.nav-label{
+font-size:clamp(8px,2.45vw,12px);
+font-weight:700;
+letter-spacing:-.3px;
+text-align:center;
+}
+
+.nav-item:hover{
+color:white;
+background:#142957;
+transform:translateY(-3px);
+}
+
+.nav-item:hover .nav-icon{
+transform:scale(1.2);
+}
+
+.nav-item.active{
+color:white;
+background:linear-gradient(145deg,#164b9b88,#123c7555);
+box-shadow:
+inset 0 0 0 1px #238dff66,
+0 0 20px #006dff30;
+transform:translateY(-3px);
+}
+
+.nav-item.active:before{
+content:"";
+position:absolute;
+top:0;
+left:25%;
+width:50%;
+height:3px;
+border-radius:0 0 8px 8px;
+background:linear-gradient(90deg,var(--blue),var(--glow));
+box-shadow:0 0 12px var(--glow);
+animation:activeLine .4s ease both;
+}
+
+@keyframes activeLine{
+from{width:0;left:50%;opacity:0}
+to{width:50%;left:25%;opacity:1}
+}
+
+.nav-item.active .nav-icon{
+color:var(--glow);
+transform:translateY(-2px) scale(1.12);
+text-shadow:0 0 15px #00b4ff99;
+}
+
+.nav-item.logout .nav-icon{color:#ff7182}
+
+.nav-item.logout:hover{background:#43132288}
+
+/* GENERAL */
+
+.logo{
+font-weight:900;
+font-size:1.4rem;
+color:#fff;
+}
+
+.logo b{
+color:var(--glow);
+text-shadow:0 0 14px var(--glow);
+}
+
+.btn{
+background:linear-gradient(135deg,var(--blue),var(--glow));
+color:#fff;
+border:0;
+border-radius:11px;
+padding:11px 18px;
+font-weight:800;
+cursor:pointer;
+transition:.25s;
+box-shadow:0 6px 22px #1f6bff44;
+}
+
+.btn:hover{
+transform:translateY(-3px);
+box-shadow:0 8px 26px #00b4ff55;
+}
+
+.btn:disabled{
+opacity:.4;
+cursor:not-allowed;
+transform:none;
+}
+
+.btn.g{
+background:transparent;
+border:1px solid var(--blue);
+box-shadow:none;
+}
+
+.btn.d{background:#c81e3a}
+
+.btn.s{
+padding:5px 11px;
+font-size:.8rem;
+}
+
+.w{width:100%}
+
+/* CARDS */
+
+.card{
+position:relative;
+background:linear-gradient(150deg,#101f43,#09152f);
+border:1px solid #223b69;
+border-radius:17px;
+padding:19px;
+margin:12px 0;
+overflow:hidden;
+box-shadow:0 8px 24px #0002;
+transition:.3s ease;
+}
+
+.card:before{
+content:"";
+position:absolute;
+top:0;
+left:-100%;
+width:75%;
+height:1px;
+background:linear-gradient(90deg,transparent,var(--glow),transparent);
+animation:cardGlow 7s linear infinite;
+}
+
+@keyframes cardGlow{
+to{left:130%}
+}
+
+.card:hover{
+border-color:#2879d8;
+box-shadow:0 9px 28px #006bff22;
+transform:translateY(-2px);
+}
+
+.g2,.g3,.g4{
+display:grid;
+gap:12px;
+}
+
+.g2{grid-template-columns:1fr 1fr}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+
+.g2>.card,.g3>.card,.g4>.card{margin:0}
+
+.st b{
+display:block;
+font-size:1.5rem;
+}
+
+.mu{color:var(--muted)}
+
+.gl{
+color:var(--glow);
+text-shadow:0 0 20px #00b4ff88;
+}
+
+.c{text-align:center}
+
+.hero{
+text-align:center;
+padding:55px 8px 30px;
+}
+
+.hero h1{
+font-size:2.8rem;
+line-height:1.1;
+}
+
+.row{
+display:flex;
+gap:8px;
+flex-wrap:wrap;
+align-items:center;
+margin:10px 0;
+}
+
+/* FORMS */
+
+label{
+display:block;
+font-size:.82rem;
+color:var(--muted);
+margin-top:9px;
+}
+
+input,select{
+width:100%;
+background:#050b22;
+color:var(--text);
+border:1px solid var(--line);
+border-radius:10px;
+padding:10px 11px;
+margin-top:4px;
+font-size:.95rem;
+}
+
+input:focus,select:focus{
+outline:0;
+border-color:var(--glow);
+box-shadow:0 0 12px #00b4ff22;
+}
+
+.auth{
+max-width:400px;
+margin:30px auto;
+}
+
+/* ALERTS */
+
+.al{
+padding:11px 14px;
+border-radius:12px;
+margin:8px 0;
+border:1px solid;
+}
+
+.ok{
+background:#0b2a22;
+border-color:var(--green);
+}
+
+.er{
+background:#2c0e17;
+border-color:var(--err);
+}
+
+.wn{
+background:#2b2108;
+border-color:#ffb020;
+}
+
+/* TABLES */
+
+.tb{overflow-x:auto}
+
+table{
+width:100%;
+border-collapse:collapse;
+font-size:.88rem;
+}
+
+th,td{
+text-align:left;
+padding:8px 6px;
+border-bottom:1px solid var(--line);
+}
+
+th{color:var(--muted)}
+
+.p{
+color:var(--green);
+font-weight:700;
+}
+
+.n{
+color:var(--err);
+font-weight:700;
+}
+
+/* STATUS */
+
+.bd{
+padding:2px 9px;
+border-radius:99px;
+font-size:.74rem;
+background:#16285a;
+}
+
+.pending{background:#4a3a0a}
+.processing{background:#0e3354}
+
+.approved,.completed,.active{
+background:#0b3a2a;
+}
+
+.rejected,.suspended{
+background:#431322;
+}
+
+.rw{
+float:right;
+background:#0a2a66;
+color:var(--glow);
+font-weight:800;
+border-radius:99px;
+padding:3px 11px;
+}
+
+/* AD TIMER */
+
+.bar{
+height:8px;
+background:#0a1a45;
+border-radius:9px;
+overflow:hidden;
+margin:10px 0;
+}
+
+.bar i{
+display:block;
+height:100%;
+width:0;
+background:linear-gradient(90deg,var(--blue),var(--glow));
+transition:width 1s linear;
+}
+
+.md{
+position:fixed;
+inset:0;
+background:#000b;
+display:flex;
+align-items:center;
+justify-content:center;
+z-index:20;
+padding:14px;
+}
+
+.md>div{
+background:var(--navy);
+border:1px solid var(--blue);
+border-radius:16px;
+padding:20px;
+width:min(480px,100%);
+text-align:center;
+}
+
+.ad{
+height:200px;
+border-radius:12px;
+background:repeating-linear-gradient(45deg,#06102e,#06102e 14px,#0a1a45 14px,#0a1a45 28px);
+display:flex;
+align-items:center;
+justify-content:center;
+color:var(--muted);
+}
+
+.tabs{
+display:flex;
+gap:6px;
+flex-wrap:wrap;
+}
+
+form.i{
+display:flex;
+gap:6px;
+flex-wrap:wrap;
+align-items:flex-end;
+}
+
+form.i input,form.i select{
+width:auto;
+margin:0;
+}
+
+/* SPIN WHEEL */
+
+.spin-card{
+text-align:center;
+background:
+radial-gradient(circle at 50% 30%,#16376a,#09152f 70%);
+border:1px solid #31558c;
+}
+
+.spin-tag{
+display:inline-block;
+padding:5px 12px;
+border-radius:30px;
+font-size:11px;
+font-weight:900;
+letter-spacing:1px;
+background:linear-gradient(90deg,#173d8a,#47217c);
+color:#8cecff;
+border:1px solid #4373bd;
+}
+
+.wheel-wrap{
+position:relative;
+width:min(290px,78vw);
+aspect-ratio:1;
+margin:22px auto;
+display:grid;
+place-items:center;
+}
+
+#wheelCanvas{
+width:100%;
+height:100%;
+border-radius:50%;
+transform:rotate(0deg);
+transition:transform 4.5s cubic-bezier(.12,.76,.12,1);
+filter:drop-shadow(0 0 18px #008cff55);
+}
+
+.wheel-pointer{
+position:absolute;
+top:-8px;
+left:50%;
+transform:translateX(-50%);
+z-index:3;
+width:0;
+height:0;
+border-left:15px solid transparent;
+border-right:15px solid transparent;
+border-top:30px solid #fff;
+filter:drop-shadow(0 0 8px var(--glow));
+}
+
+.wheel-center{
+position:absolute;
+width:48px;
+height:48px;
+border-radius:50%;
+background:linear-gradient(135deg,#fff,#a8eaff);
+border:5px solid #234b85;
+box-shadow:0 0 20px #00b4ff77;
+pointer-events:none;
+}
+
+.spin-status{
+color:#9ceaff;
+font-weight:700;
+font-size:13px;
+margin:10px 0 15px;
+}
+
+.spin-prizes{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:7px;
+margin:15px 0;
+}
+
+.prize-chip{
+padding:6px 10px;
+border:1px solid #31558c;
+background:#101f42;
+border-radius:9px;
+font-size:12px;
+font-weight:800;
+color:#fff;
+}
+
+.spin-button{
+width:min(260px,100%);
+padding:14px;
+font-size:16px;
+letter-spacing:1px;
+border-radius:13px;
+background:linear-gradient(100deg,#246bff,#00caff,#9c4dff);
+background-size:200% 100%;
+animation:spinButtonGlow 4s linear infinite;
+}
+
+@keyframes spinButtonGlow{
+0%{background-position:0% 50%;box-shadow:0 0 12px #008cff44}
+50%{background-position:100% 50%;box-shadow:0 0 25px #9c4dff66}
+100%{background-position:0% 50%;box-shadow:0 0 12px #008cff44}
+}
+
+/* MOBILE */
+
+@media(max-width:800px){
+.g2,.g3,.g4{grid-template-columns:1fr}
+.hero h1{font-size:2rem}
+}
+
+@media(max-width:380px){
+#nav{padding-left:5px;padding-right:5px}
+.nav{padding:6px;border-radius:17px}
+.nav-inner{gap:2px}
+.nav-item{min-height:59px;border-radius:12px;gap:3px}
+.nav-icon{font-size:17px}
+.nav-label{font-size:8px}
+.channel-bar{padding:10px}
+.channel-btn{font-size:10px;padding:8px}
+}
+</style>
+</head>
+
+<body>
+
+<div id="rgbTop"></div>
+<div id="nav"></div>
+<div class="wrap" id="app"></div>
+
+<script>
+
+/* ================= CONFIG ================= */
+
+const CONFIG={
+
+settings:{
+rate:300,
+min:100,
+bonus:0.10,
+maxAds:15,
+reviewHours:22,
+autoApprove:true
+},
+
+withdrawals:{
+approved:[],
+completed:[],
+rejected:[]
+},
+
+/* ADS: 15 SLOTS - EDIT THESE SETTINGS */
+
+tasks:[
+
+{id:1,title:"Standard Ad 01",reward:0.18,dur:15,limit:1,on:1,ad:{type:"none",src:""}},
+{id:2,title:"Premium Ad 02",reward:0.28,dur:25,limit:1,on:1,ad:{type:"none",src:""}},
+{id:3,title:"Standard Ad 03",reward:0.18,dur:15,limit:1,on:1,ad:{type:"none",src:""}},
+{id:4,title:"Premium Ad 04",reward:0.28,dur:25,limit:1,on:1,ad:{type:"none",src:""}},
+{id:5,title:"Standard Ad 05",reward:0.18,dur:15,limit:1,on:1,ad:{type:"none",src:""}},
+{id:6,title:"Premium Ad 06",reward:0.28,dur:25,limit:1,on:1,ad:{type:"none",src:""}},
+{id:7,title:"Standard Ad 07",reward:0.18,dur:15,limit:1,on:1,ad:{type:"none",src:""}},
+{id:8,title:"Premium Ad 08",reward:0.28,dur:25,limit:1,on:1,ad:{type:"none",src:""}},
+{id:9,title:"Standard Ad 09",reward:0.18,dur:15,limit:1,on:1,ad:{type:"none",src:""}},
+{id:10,title:"Premium Ad 10",reward:0.28,dur:25,limit:1,on:1,ad:{type:"none",src:""}},
+{id:11,title:"Standard Ad 11",reward:0.18,dur:15,limit:1,on:1,ad:{type:"none",src:""}},
+{id:12,title:"Premium Ad 12",reward:0.28,dur:25,limit:1,on:1,ad:{type:"none",src:""}},
+{id:13,title:"Standard Ad 13",reward:0.18,dur:15,limit:1,on:1,ad:{type:"none",src:""}},
+{id:14,title:"Premium Ad 14",reward:0.28,dur:25,limit:1,on:1,ad:{type:"none",src:""}},
+{id:15,title:"Standard Ad 15",reward:0.18,dur:15,limit:1,on:1,ad:{type:"none",src:""}}
+
+]
+
+};
+
+/* SPIN PRIZES: EACH HAS AN EQUAL CHANCE */
+
+const SPIN_PRIZES=[1.00,0.25,0.10,0.50,0.15];
+
+const SPIN_COOLDOWN=24*60*60*1000;
+
+/* YOUR WHATSAPP CHANNEL */
+
+const CHANNEL_URL="https://whatsapp.com/channel/0029VbEaBsu7oQhiUPRHt91s";
+
+/* ================================================================= */
+
+const AH="999154a3b725a01721036c118ae1c5e15b6764ad0837d88eb65399d3c880945a";
+const $=s=>document.querySelector(s);
+const K='clickme_v1';
+
+const def=()=>({
+users:{},
+tx:[],
+wd:[],
+views:[],
+tasks:CONFIG.tasks,
+set:CONFIG.settings,
+sess:null,
+ah:AH
+});
+
+let db=Object.assign(def(),JSON.parse(localStorage.getItem(K)||'{}'));
+
+db.tasks=CONFIG.tasks;
+db.set=CONFIG.settings;
+
+let msg='',tab='users',timer=null,spinClock=null,spinLock=false;
+
+const save=()=>localStorage.setItem(K,JSON.stringify(db));
+
+const r2=x=>Math.round(x*100)/100;
+
+const E=s=>String(s??'').replace(/[&<>"']/g,c=>({
+'&':'&amp;',
+'<':'&lt;',
+'>':'&gt;',
+'"':'&quot;',
+"'":'&#39;'
+}[c]));
+
+const sha=async s=>[...new Uint8Array(
+await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s))
+)].map(b=>b.toString(16).padStart(2,'0')).join('');
+
+const M=(a,c='USD')=>c=='LKR'
+?'Rs '+Number(a).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})
+:'$'+Number(a).toFixed(2);
+
+const day=()=>new Date().toDateString();
+
+const me=()=>db.sess&&db.sess.u&&db.users[db.sess.u];
+
+const adm=()=>db.sess&&db.sess.a;
+
+const TL={
+ad:'Ad reward',
+bonus:'Daily bonus',
+spin:'Spin reward',
+cin:'Conversion in',
+cout:'Conversion out',
+wd:'Withdrawal',
+ref:'Withdrawal refund',
+adj:'Admin adjustment'
+};
+
+function move(u,cur,amt,type,desc){
+
+const k=cur=='USD'?'usd':'lkr';
+const usr=db.users[u];
+const nb=r2(usr[k]+amt);
+
+if(nb<0)throw Error('Insufficient balance');
+
+usr[k]=nb;
+
+db.tx.unshift({
+id:Date.now()+Math.random(),
+u,
+cur,
+type,
+amt:r2(amt),
+bal:nb,
+desc,
+ts:Date.now(),
+d:day()
+});
+
+}
+
+const earned=(u,t)=>r2(
+db.tx.filter(x=>x.u==u&&(x.type=='ad'||x.type=='bonus'||x.type=='spin')&&(!t||x.d==day()))
+.reduce((s,x)=>s+x.amt,0)
+);
+
+const go=h=>{location.hash=h};
+
+const flash=(m,t='ok')=>{
+msg=`<div class="al ${t=='ok'?'ok':'er'}">${E(m)}</div>`;
+};
+
+/* SPIN HELPERS */
+
+function spinRemaining(u){
+
+if(!u||!u.spinAt)return 0;
+
+return Math.max(0,SPIN_COOLDOWN-(Date.now()-u.spinAt));
+
+}
+
+function timeText(ms){
+
+const sec=Math.ceil(ms/1000);
+
+const h=Math.floor(sec/3600);
+const m=Math.floor((sec%3600)/60);
+const s=sec%60;
+
+return `${h}h ${m}m ${s}s`;
+
+}
+
+function drawWheel(){
+
+const canvas=$('#wheelCanvas');
+
+if(!canvas)return;
+
+const ctx=canvas.getContext('2d');
+
+const size=canvas.width;
+const r=size/2;
+const step=Math.PI*2/SPIN_PRIZES.length;
+
+const colors=[
+'#1769ff',
+'#9b35e8',
+'#00a8ad',
+'#e04489',
+'#d98916'
+];
+
+ctx.clearRect(0,0,size,size);
+
+SPIN_PRIZES.forEach((prize,i)=>{
+
+const start=-Math.PI/2-step/2+i*step;
+const end=start+step;
+
+ctx.beginPath();
+ctx.moveTo(r,r);
+ctx.arc(r,r,r-7,start,end);
+ctx.closePath();
+
+ctx.fillStyle=colors[i];
+ctx.fill();
+
+ctx.lineWidth=4;
+ctx.strokeStyle='#ffffff55';
+ctx.stroke();
+
+const mid=start+step/2;
+
+ctx.save();
+
+ctx.translate(
+r+Math.cos(mid)*r*.63,
+r+Math.sin(mid)*r*.63
+);
+
+ctx.rotate(mid+Math.PI/2);
+
+ctx.fillStyle='#fff';
+ctx.font='bold 19px system-ui';
+ctx.textAlign='center';
+ctx.textBaseline='middle';
+ctx.shadowColor='#000';
+ctx.shadowBlur=5;
+ctx.fillText(M(prize),0,0);
+
+ctx.restore();
+
+});
+
+ctx.beginPath();
+ctx.arc(r,r,r-5,0,Math.PI*2);
+ctx.lineWidth=5;
+ctx.strokeStyle='#b9eaff';
+ctx.stroke();
+
+}
+
+function startSpinClock(){
+
+clearInterval(spinClock);
+
+if((location.hash||'#home').slice(1)!=='earn')return;
+
+const tick=()=>{
+
+const u=me();
+
+if(!u)return;
+
+const left=spinRemaining(u);
+
+const status=$('#spinStatus');
+const btn=$('#spinBtn');
+
+if(status){
+
+status.textContent=left>0
+?'Next free spin in '+timeText(left)
+:'Your daily spin is ready!';
+
+}
+
+if(btn){
+
+btn.disabled=left>0||spinLock;
+
+btn.textContent=spinLock
+?'Spinning...'
+:left>0
+?'Come back later'
+:'SPIN NOW';
+
+}
+
+};
+
+tick();
+
+spinClock=setInterval(tick,1000);
+
+}
+
+/* ACTIONS */
+
+const A={
+
+async reg(e){
+
+e.preventDefault();
+
+const f=e.target;
+const u=f.u.value.trim();
+const em=f.e.value.trim().toLowerCase();
+const p=f.p.value;
+
+if(!/^[A-Za-z0-9_]{3,30}$/.test(u))
+return flash('Username: 3-30 letters/numbers/_','er'),R();
+
+if(!/^\S+@\S+\.\S+$/.test(em))
+return flash('Invalid email','er'),R();
+
+if(p.length<8||p!=f.p2.value)
+return flash('Password 8+ chars and must match','er'),R();
+
+if(
+u.toLowerCase()=='dexter_fx_'||
+Object.keys(db.users).some(x=>x.toLowerCase()==u.toLowerCase())||
+Object.values(db.users).some(x=>x.email==em)
+)
+return flash('Username or email already used','er'),R();
+
+const salt=crypto.randomUUID();
+
+db.users[u]={
+email:em,
+salt,
+hash:await sha(salt+p),
+status:'active',
+usd:0,
+lkr:0,
+bonus:'',
+created:Date.now(),
+spinAt:0,
+spinPrize:0
+};
+
+db.sess={u};
+
+save();
+
+flash('Welcome to CLICK ME!');
+
+go('#dash');
+
+},
+
+async login(e){
+
+e.preventDefault();
+
+const u=e.target.u.value.trim();
+const p=e.target.p.value;
+
+const x=db.users[u];
+
+if(!x||await sha(x.salt+p)!=x.hash)
+return flash('Invalid username or password','er'),R();
+
+if(x.status!='active')
+return flash('Account suspended','er'),R();
+
+db.sess={u};
+
+save();
+
+go('#dash');
+
+},
+
+async forgot(e){
+
+e.preventDefault();
+
+const f=e.target;
+const x=db.users[f.u.value.trim()];
+
+if(!x||x.email!=f.e.value.trim().toLowerCase()||f.p.value.length<8)
+return flash('Details do not match (new password 8+ chars)','er'),R();
+
+x.hash=await sha(x.salt+f.p.value);
+
+save();
+
+flash('Password updated. Login now.');
+
+go('#login');
+
+},
+
+out(){
+
+db.sess=null;
+save();
+go('#home');
+
+},
+
+daily(){
+
+const u=me();
+const n=db.sess.u;
+
+if(u.bonus==day())return;
+
+u.bonus=day();
+
+move(n,'USD',db.set.bonus,'bonus','Daily bonus');
+
+save();
+
+flash('Daily bonus added!');
+
+R();
+
+},
+
+/* DAILY SPIN */
+
+spin(){
+
+const u=me();
+const n=db.sess.u;
+
+if(!u)return;
+
+if(spinLock)return;
+
+const left=spinRemaining(u);
+
+if(left>0){
+
+flash('Your next spin is available in '+timeText(left),'er');
+R();
+return;
+
+}
+
+const btn=$('#spinBtn');
+const canvas=$('#wheelCanvas');
+
+if(!btn||!canvas)return;
+
+/* Random prize selection */
+
+const random=new Uint32Array(1);
+crypto.getRandomValues(random);
+
+const index=random[0]%SPIN_PRIZES.length;
+const prize=SPIN_PRIZES[index];
+
+/* Save spin immediately to prevent repeated spins */
+
+u.spinAt=Date.now();
+u.spinPrize=prize;
+
+move(n,'USD',prize,'spin','Daily spin wheel reward');
+
+save();
+
+spinLock=true;
+btn.disabled=true;
+btn.textContent='Spinning...';
+
+/* Rotate wheel so selected prize reaches pointer */
+
+const current=Number(canvas.dataset.rotation||0);
+const desired=(360-index*72)%360;
+
+const delta=
+360*6+
+((desired-(current%360)+360)%360);
+
+const next=current+delta;
+
+canvas.dataset.rotation=String(next);
+canvas.style.transform=`rotate(${next}deg)`;
+
+/* Finish animation */
+
+setTimeout(()=>{
+
+spinLock=false;
+
+flash('Congratulations! You won '+M(prize)+' from the Spin Wheel!');
+
+R();
+
+},4700);
+
+},
+
+watch(id){
+
+const t=db.tasks.find(x=>x.id==id);
+const n=db.sess.u;
+
+const td=db.views.filter(v=>v.u==n&&v.d==day());
+
+if(!t||!t.on)return;
+
+if(td.filter(v=>v.t==id).length>=t.limit)
+return alert('Daily limit reached');
+
+if(td.length>=db.set.maxAds)
+return alert('Daily ad limit reached');
+
+let left=t.dur;
+
+const m=document.createElement('div');
+
+m.className='md';
+
+m.innerHTML=`
+
+<div>
+
+<b>Watch the full ad to earn ${M(t.reward)}</b>
+
+${adHtml(t.ad)}
+
+<div class=bar><i id=b></i></div>
+
+<h2 id=t class=gl>${left}s</h2>
+
+<button class="btn g w" id=x>Cancel</button>
+
+</div>`;
+
+document.body.append(m);
+
+const end=()=>{
+clearInterval(timer);
+m.remove();
+};
+
+$('#x').onclick=end;
+
+const st=Date.now();
+
+timer=setInterval(()=>{
+
+left=Math.max(0,t.dur-Math.floor((Date.now()-st)/1000));
+
+$('#t').textContent=left+'s';
+
+$('#b').style.width=((t.dur-left)/t.dur*100)+'%';
+
+if(left<=0){
+
+clearInterval(timer);
+
+if(document.hidden)return end();
+
+const key=n+':'+id+':'+st;
+
+if(db.views.some(v=>v.k==key))return end();
+
+db.views.push({k:key,u:n,t:id,d:day()});
+
+move(n,'USD',t.reward,'ad','Rewarded ad: '+t.title);
+
+save();
+
+end();
+
+flash('Reward '+M(t.reward)+' credited!');
+
+R();
+
+}
+
+},500);
+
+},
+
+conv(e){
+
+e.preventDefault();
+
+const f=e.target;
+const n=db.sess.u;
+const a=parseFloat(f.a.value);
+const fr=f.c.value;
+
+if(!(a>0))return;
+
+try{
+
+const to=fr=='USD'?'LKR':'USD';
+
+const got=r2((fr=='USD'?a*db.set.rate:a/db.set.rate));
+
+move(n,fr,-a,'cout','Convert to '+to);
+
+move(n,to,got,'cin','Convert from '+fr);
+
+save();
+
+flash('Converted '+M(a,fr)+' to '+M(got,to));
+
+}catch(x){
+
+flash(x.message,'er');
+
+}
+
+R();
+
+},
+
+wd(e){
+
+e.preventDefault();
+
+const f=e.target;
+const n=db.sess.u;
+const a=parseFloat(f.a.value);
+const c=f.c.value;
+const usd=c=='USD'?a:a/db.set.rate;
+
+try{
+
+if(!(a>0))
+throw Error('Enter a valid amount');
+
+if(usd<db.set.min)
+throw Error('Minimum withdrawal is '+M(db.set.min)+' ('+M(db.set.min*db.set.rate,'LKR')+')');
+
+const pp=f.m.value=='PayPal';
+
+if(pp){
+
+if(c!='USD')
+throw Error('PayPal withdrawals are USD only');
+
+if(!/^\S+@\S+\.\S+$/.test(f.acc.value.trim()))
+throw Error('Enter a valid PayPal email');
+
+}else if(!/^[0-9A-Za-z-]{5,34}$/.test(f.acc.value)){
+
+throw Error('Invalid account number');
+
+}
+
+move(n,c,-a,'wd','Withdrawal request');
+
+db.wd.unshift({
+
+id:Date.now(),
+u:n,
+cur:c,
+amt:a,
+method:f.m.value,
+holder:f.h.value.trim(),
+bank:pp?'PayPal':f.bk.value.trim(),
+acc:f.acc.value.trim(),
+branch:pp?'-':f.br.value.trim(),
+code:'CM-'+Math.random().toString(36).slice(2,8).toUpperCase(),
+status:'pending',
+note:'',
+ts:Date.now()
+
+});
+
+save();
+
+flash('Withdrawal submitted. It will be reviewed in about '+db.set.reviewHours+' hours.');
+
+}catch(x){
+
+flash(x.message,'er');
+
+}
+
+R();
+
+},
+
+pm(f){
+
+const pp=f.m.value=='PayPal';
+
+f.querySelectorAll('.bk').forEach(l=>{
+l.style.display=pp?'none':'';
+l.querySelector('input').required=!pp;
+});
+
+document.getElementById('al').textContent=pp?'PayPal email':'Account number';
+
+if(pp)f.c.value='USD';
+
+},
+
+susp(u){
+
+db.users[u].status=db.users[u].status=='active'?'suspended':'active';
+
+save();
+
+R();
+
+},
+
+adj(e,u){
+
+e.preventDefault();
+
+const f=e.target;
+const a=parseFloat(f.a.value);
+
+try{
+
+move(u,f.c.value,(f.s.value=='-'?-1:1)*a,'adj','Admin: '+f.r.value);
+
+save();
+
+flash('Adjusted');
+
+}catch(x){
+
+flash(x.message,'er');
+
+}
+
+R();
+
+},
+
+wds(id,s){
+
+const w=db.wd.find(x=>x.id==id);
+
+if(!w||['rejected','completed'].includes(w.status))return;
+
+w.status=s;
+
+if(s=='rejected')
+move(w.u,w.cur,w.amt,'ref','Refund withdrawal');
+
+save();
+
+R();
+
+},
+
+task(e,id){
+
+e.preventDefault();
+
+const f=e.target;
+
+const o={
+title:f.t.value,
+reward:parseFloat(f.rw.value),
+dur:parseInt(f.d.value),
+limit:parseInt(f.l.value),
+on:f.o.checked?1:0
+};
+
+if(!(o.reward>0&&o.dur>=5&&o.limit>0))return;
+
+if(id)
+Object.assign(db.tasks.find(x=>x.id==id),o);
+else
+db.tasks.push({id:Date.now(),...o});
+
+save();
+
+flash('Saved');
+
+R();
+
+},
+
+sets(e){
+
+e.preventDefault();
+
+const f=e.target;
+
+db.set={
+rate:+f.rate.value,
+min:+f.min.value,
+bonus:+f.bonus.value,
+maxAds:+f.max.value
+};
+
+save();
+
+flash('Settings saved');
+
+R();
+
+},
+
+async apw(e){
+
+e.preventDefault();
+
+const f=e.target;
+
+if(f.p.value.length<10)
+return flash('10+ chars','er'),R();
+
+db.ah=await sha('clickme:'+f.p.value);
+
+save();
+
+flash('Admin password changed');
+
+R();
+
+},
+
+reset(){
+
+if(confirm('Delete ALL data in this browser?')){
+localStorage.removeItem(K);
+location.reload();
+}
+
+}
+
+};
+
+/* AD DISPLAY */
+
+const adHtml=a=>{
+
+a=a||{};
+
+const f=(x)=>`
+<iframe style="width:100%;height:200px;border:0;border-radius:12px" ${x}></iframe>`;
+
+if(a.type=='video'&&a.src)
+return `<video src="${E(a.src)}" autoplay muted playsinline style="width:100%;height:200px;border-radius:12px;background:#000"></video>`;
+
+if(a.type=='iframe'&&a.src)
+return f(`src="${E(a.src)}" sandbox="allow-scripts allow-popups allow-same-origin"`);
+
+if(a.type=='html'&&a.src)
+return f(`srcdoc="${E(a.src)}" sandbox="allow-scripts allow-popups"`);
+
+return '<div class=ad>Rewarded advertisement</div>';
+
+};
+
+/* WITHDRAWAL STATUS */
+
+const WL=CONFIG.withdrawals;
+
+const stOf=w=>
+WL.rejected.includes(w.code)?'rejected':
+WL.completed.includes(w.code)?'completed':
+WL.approved.includes(w.code)?'approved':
+(CONFIG.settings.autoApprove&&Date.now()-w.ts>=db.set.reviewHours*36e5)?'approved':
+'pending';
+
+const eta=w=>{
+
+const h=db.set.reviewHours-(Date.now()-w.ts)/36e5;
+
+return h>0?'Approval in ~'+Math.ceil(h)+'h':'Under review';
+
+};
+
+function sync(){
+
+const n=db.sess&&db.sess.u;
+
+if(!n)return;
+
+let ch=0;
+
+db.wd.filter(w=>w.u==n).forEach(w=>{
+
+const s=stOf(w);
+
+if(w.status!=s){
+w.status=s;
+ch=1;
+}
+
+if(s=='rejected'&&!w.rf){
+
+w.rf=1;
+
+move(n,w.cur,w.amt,'ref','Refund '+w.code);
+
+ch=1;
+
+}
+
+});
+
+if(ch)save();
+
+}
+
+/* TABLE HELPERS */
+
+const bd=s=>`<span class="bd ${s}">${s}</span>`;
+
+const txRows=l=>l.map(x=>`
+
+<tr>
+
+<td>${new Date(x.ts).toLocaleString()}</td>
+
+<td>${E(x.u)}</td>
+
+<td>${TL[x.type]||x.type}</td>
+
+<td class="${x.amt>=0?'p':'n'}">${(x.amt>=0?'+':'')+M(x.amt,x.cur)}</td>
+
+<td>${M(x.bal,x.cur)}</td>
+
+</tr>
+
+`).join('')||'<tr><td colspan=5 class=mu>None</td></tr>';
+
+/* MAIN RENDER */
+
+function R(){
+
+const h=(location.hash||'#home').slice(1);
+const u=me();
+const n=db.sess&&db.sess.u;
+
+clearInterval(timer);
+clearInterval(spinClock);
+
+sync();
+
+const navItems=[
+['dash','Dashboard','▦'],
+['earn','Earn','▶'],
+['wallet','Wallet','◈'],
+['withdraw','Withdraw','⇧'],
+['tx','Transactions','≡']
+];
+
+$('#nav').innerHTML=`
+
+<div class="nav">
+
+<div class="nav-inner ${u?'':'guest'}">
+
+${u?
+
+navItems.map(([id,label,icon])=>`
+
+<a class="nav-item ${h===id?'active':''}" href="#${id}">
+
+<span class="nav-icon">${icon}</span>
+
+<span class="nav-label">${label}</span>
+
+</a>
+
+`).join('')+
+
+`
+
+<a class="nav-item logout" href="#home" onclick="A.out();return false;">
+
+<span class="nav-icon">⏻</span>
+
+<span class="nav-label">Logout</span>
+
+</a>
+
+`
+
+:
+
+`
+
+<a class="nav-item ${h==='login'?'active':''}" href="#login">
+
+<span class="nav-icon">↪</span>
+
+<span class="nav-label">Login</span>
+
+</a>
+
+<a class="nav-item ${h==='register'?'active':''}" href="#register">
+
+<span class="nav-icon">＋</span>
+
+<span class="nav-label">Register</span>
+
+</a>
+
+`
+
+}
+
+</div>
+
+</div>
+
+`;
+
+const channel=`
+
+<div class="channel-bar">
+
+<div class="channel-info">
+
+<div class="channel-icon">♫</div>
+
+<div class="channel-text">
+
+<strong>VOICE STICKERS</strong>
+
+<small>Join our WhatsApp channel</small>
+
+</div>
+
+</div>
+
+<a class="channel-btn" href="${CHANNEL_URL}" target="_blank" rel="noopener">
+
+JOIN CHANNEL ↗
+
+</a>
+
+</div>
+
+`;
+
+const priv=['dash','earn','wallet','withdraw','tx'];
+
+let o=channel;
+
+if(priv.includes(h)&&!u)return go('#login');
+
+if(u&&u.status!='active'){
+db.sess=null;
+return go('#login');
+}
+
+const m=msg;
+msg='';
+o+=m;
+
+/* HOME */
+
+if(h=='home')
+
+o+=`
+
+<div class=hero>
+
+<h1>Watch ads. <span class=gl>Earn rewards.</span></h1>
+
+<p class=mu>Earn in USD and LKR, convert instantly and request withdrawals.</p>
+
+<div class="row" style="justify-content:center">
+
+${u?
+'<a class=btn href="#earn">Start earning</a>':
+'<a class=btn href="#register">Create account</a><a class="btn g" href="#login">Login</a>'
+}
+
+</div>
+
+</div>
+
+`;
+
+/* LOGIN */
+
+else if(h=='login')
+
+o+=`
+
+<div class="card auth">
+
+<h2>Login</h2>
+
+<form onsubmit="A.login(event)">
+
+<label>Username<input name=u required></label>
+
+<label>Password<input type=password name=p required></label>
+
+<br>
+
+<button class="btn w">Login</button>
+
+</form>
+
+<p class="c mu">
+
+<a href="#forgot">Forgot password?</a> ·
+
+<a href="#register">Register</a>
+
+</p>
+
+</div>
+
+`;
+
+/* REGISTER */
+
+else if(h=='register')
+
+o+=`
+
+<div class="card auth">
+
+<h2>Create account</h2>
+
+<form onsubmit="A.reg(event)">
+
+<label>Username<input name=u required></label>
+
+<label>Email<input type=email name=e required></label>
+
+<label>Password<input type=password name=p required></label>
+
+<label>Confirm password<input type=password name=p2 required></label>
+
+<br>
+
+<button class="btn w">Register</button>
+
+</form>
+
+</div>
+
+`;
+
+/* FORGOT */
+
+else if(h=='forgot')
+
+o+=`
+
+<div class="card auth">
+
+<h2>Reset password</h2>
+
+<form onsubmit="A.forgot(event)">
+
+<label>Username<input name=u required></label>
+
+<label>Registered email<input type=email name=e required></label>
+
+<label>New password<input type=password name=p required></label>
+
+<br>
+
+<button class="btn w">Reset</button>
+
+</form>
+
+</div>
+
+`;
+
+/* DASHBOARD */
+
+else if(h=='dash')
+
+o+=`
+
+<h1>Hello, <span class=gl>${E(n)}</span></h1>
+
+<div class=g4>
+
+<div class="card st">
+<span class=mu>USD balance</span>
+<b>${M(u.usd)}</b>
+</div>
+
+<div class="card st">
+<span class=mu>LKR balance</span>
+<b>${M(u.lkr,'LKR')}</b>
+</div>
+
+<div class="card st">
+<span class=mu>Today's earnings</span>
+<b>${M(earned(n,1))}</b>
+</div>
+
+<div class="card st">
+<span class=mu>Total earnings</span>
+<b>${M(earned(n))}</b>
+</div>
+
+<div class="card st">
+<span class=mu>Completed ads</span>
+<b>${db.views.filter(v=>v.u==n).length}</b>
+</div>
+
+<div class="card st">
+<span class=mu>Daily spin reward</span>
+<b>${u.spinPrize?M(u.spinPrize):'$0.00'}</b>
+</div>
+
+</div>
+
+<div class=g2 style="margin-top:12px">
+
+<div class=card>
+
+<h3>Recent transactions</h3>
+
+<div class=tb>
+
+<table>
+
+<tr>
+<th>Date</th>
+<th>User</th>
+<th>Type</th>
+<th>Amount</th>
+<th>Balance</th>
+</tr>
+
+${txRows(db.tx.filter(x=>x.u==n).slice(0,6))}
+
+</table>
+
+</div>
+
+</div>
+
+<div class=card>
+
+<h3>Withdrawal history</h3>
+
+<div class=tb>
+
+<table>
+
+<tr>
+<th>Date</th>
+<th>Amount</th>
+<th>Status</th>
+</tr>
+
+${db.wd.filter(w=>w.u==n).slice(0,6).map(w=>`
+
+<tr>
+<td>${new Date(w.ts).toLocaleDateString()}</td>
+<td>${M(w.amt,w.cur)}</td>
+<td>${bd(w.status)}</td>
+</tr>
+
+`).join('')||'<tr><td colspan=3 class=mu>None</td></tr>'}
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+`;
+
+/* EARN */
+
+else if(h=='earn'){
+
+const td=db.views.filter(v=>v.u==n&&v.d==day());
+const left=spinRemaining(u);
+
+o+=`
+
+<h1>Earn rewards</h1>
+
+<div class="card row" style="justify-content:space-between">
+
+<div>
+
+<h3>Daily bonus</h3>
+
+<span class=mu>${M(db.set.bonus)} once per day</span>
+
+</div>
+
+<button class=btn onclick="A.daily()" ${u.bonus==day()?'disabled':''}>
+
+${u.bonus==day()?'Claimed today':'Claim bonus'}
+
+</button>
+
+</div>
+
+/* SPIN WHEEL */
+
+<div class="card spin-card">
+
+<div class="spin-tag">✦ DAILY LUCKY SPIN ✦</div>
+
+<h2 class=gl>Try Your Luck!</h2>
+
+<p class=mu>One free spin every 24 hours.</p>
+
+<div class="wheel-wrap">
+
+<div class=wheel-pointer></div>
+
+<canvas id=wheelCanvas width=320 height=320></canvas>
+
+<div class=wheel-center></div>
+
+</div>
+
+<div class=spin-prizes>
+
+${SPIN_PRIZES.map(v=>`<span class=prize-chip>${M(v)}</span>`).join('')}
+
+</div>
+
+<div id=spinStatus class=spin-status>
+
+${left>0?'Next free spin in '+timeText(left):'Your daily spin is ready!'}
+
+</div>
+
+<button class="btn spin-button" id=spinBtn onclick="A.spin()" ${left>0?'disabled':''}>
+
+${left>0?'COME BACK LATER':'SPIN NOW'}
+
+</button>
+
+</div>
+
+<h2>Available tasks</h2>
+
+<div class="card">
+
+<p class=mu>Complete up to 15 ads per day.</p>
+
+<div class="bar"><i style="width:${Math.min(100,td.length/15*100)}%"></i></div>
+
+<p class=mu>${td.length} / 15 ads completed today</p>
+
+</div>
+
+<div class=g3>
+
+${db.tasks.filter(t=>t.on).map(t=>{
+
+const l=t.limit-td.filter(v=>v.t==t.id).length;
+
+return `
+
+<div class=card>
+
+<span class=rw>${M(t.reward)}</span>
+
+<h3>${E(t.title)}</h3>
+
+<p class=mu>${t.dur}s · ${Math.max(0,l)} left today</p>
+
+<button class="btn w" onclick="A.watch(${t.id})" ${l<=0||td.length>=15?'disabled':''}>
+
+${l<=0?'Done for today':'Watch ad'}
+
+</button>
+
+</div>
+
+`;
+
+}).join('')}
+
+</div>
+
+<h2>Completed tasks</h2>
+
+<div class="card tb">
+
+<table>
+
+<tr>
+<th>Date</th>
+<th>User</th>
+<th>Type</th>
+<th>Amount</th>
+<th>Balance</th>
+</tr>
+
+${txRows(db.tx.filter(x=>x.u==n&&x.type=='ad').slice(0,15))}
+
+</table>
+
+</div>
+
+`;
+
+}
+
+/* WALLET */
+
+else if(h=='wallet')
+
+o+=`
+
+<h1>Wallet</h1>
+
+<div class=g2>
+
+<div class="card st">
+<span class=mu>USD wallet</span>
+<b>${M(u.usd)}</b>
+</div>
+
+<div class="card st">
+<span class=mu>LKR wallet</span>
+<b>${M(u.lkr,'LKR')}</b>
+</div>
+
+</div>
+
+<div class=card>
+
+<h3>Convert</h3>
+
+<p class=mu>1 USD = ${db.set.rate} LKR</p>
+
+<form class=i onsubmit="A.conv(event)">
+
+<select name=c>
+<option>USD</option>
+<option>LKR</option>
+</select>
+
+<input name=a placeholder="Amount" required>
+
+<button class=btn>Convert</button>
+
+</form>
+
+</div>
+
+<div class="card tb">
+
+<table>
+
+<tr>
+<th>Date</th>
+<th>User</th>
+<th>Type</th>
+<th>Amount</th>
+<th>Balance</th>
+</tr>
+
+${txRows(db.tx.filter(x=>x.u==n).slice(0,10))}
+
+</table>
+
+</div>
+
+`;
+
+/* WITHDRAW */
+
+else if(h=='withdraw')
+
+o+=`
+
+<h1>Withdraw</h1>
+
+<p class=mu>
+
+Minimum ${M(db.set.min)} (or LKR equivalent).
+
+Methods: Bank Transfer (USD or LKR) or PayPal (USD).
+
+Approval takes about ${db.set.reviewHours} hours.
+
+</p>
+
+<form class="card g2" onsubmit="A.wd(event)">
+
+<label>
+Currency
+<select name=c>
+<option>USD</option>
+<option>LKR</option>
+</select>
+</label>
+
+<label>
+Amount
+<input name=a required>
+</label>
+
+<label>
+Payment method
+<select name=m onchange="A.pm(this.form)">
+<option>Bank Transfer</option>
+<option>PayPal</option>
+</select>
+</label>
+
+<label>
+Account holder name
+<input name=h required>
+</label>
+
+<label class=bk>
+Bank name
+<input name=bk required>
+</label>
+
+<label>
+<span id=al>Account number</span>
+<input name=acc required>
+</label>
+
+<label class=bk>
+Branch
+<input name=br required>
+</label>
+
+<div>
+<br>
+<button class="btn w">Request withdrawal</button>
+</div>
+
+</form>
+
+<div class="card tb">
+
+<h3>History</h3>
+
+<table>
+
+<tr>
+<th>Code</th>
+<th>Date</th>
+<th>Amount</th>
+<th>Bank</th>
+<th>Status</th>
+</tr>
+
+${db.wd.filter(w=>w.u==n).map(w=>`
+
+<tr>
+
+<td>${E(w.code)}</td>
+
+<td>${new Date(w.ts).toLocaleDateString()}</td>
+
+<td>${M(w.amt,w.cur)}</td>
+
+<td>${E(w.bank)}</td>
+
+<td>
+
+${bd(w.status)}
+
+${w.status=='pending'?'<br><span class=mu>'+eta(w)+'</span>':''}
+
+</td>
+
+</tr>
+
+`).join('')||'<tr><td colspan=5 class=mu>None</td></tr>'}
+
+</table>
+
+</div>
+
+`;
+
+/* TRANSACTIONS */
+
+else if(h=='tx')
+
+o+=`
+
+<h1>Transactions</h1>
+
+<div class="card tb">
+
+<table>
+
+<tr>
+<th>Date</th>
+<th>User</th>
+<th>Type</th>
+<th>Amount</th>
+<th>Balance</th>
+</tr>
+
+${txRows(db.tx.filter(x=>x.u==n))}
+
+</table>
+
+</div>
+
+`;
+
+else
+
+o+='<h1>Not found</h1>';
+
+/* RENDER */
+
+$('#app').innerHTML=o;
+
+const app=$('#app');
+
+app.classList.remove('page-enter');
+
+void app.offsetWidth;
+
+app.classList.add('page-enter');
+
+if(h=='earn'){
+
+drawWheel();
+startSpinClock();
+
+}
+
+}
+
+/* START */
+
+addEventListener('hashchange',R);
+
+R();
+
+</script>
+</body>
+</html>
