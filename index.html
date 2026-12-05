@@ -1,0 +1,113 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CLICK ME</title>
+<style>
+:root{--bg:#04060d;--navy:#0a1330;--card:#0c1736;--line:#1b2a58;--blue:#1f6bff;--glow:#00b4ff;--text:#e8eefc;--muted:#8d9bc4;--ok:#22d3a0;--err:#ff5a6e;--warn:#ffb020}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--text);background:radial-gradient(1000px 500px at 80% -10%,#0d2a6b66,transparent),var(--bg);min-height:100vh;line-height:1.5}
+a{color:var(--glow);cursor:pointer;text-decoration:none}.wrap{max-width:1050px;margin:0 auto;padding:22px 14px 60px;animation:f .4s}@keyframes f{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
+.nav{position:sticky;top:0;z-index:9;display:flex;justify-content:space-between;align-items:center;padding:12px 18px;background:#050a1dd9;backdrop-filter:blur(10px);border-bottom:1px solid var(--line);flex-wrap:wrap;gap:8px}
+.logo{font-weight:900;font-size:1.4rem;color:#fff}.logo b{color:var(--glow);text-shadow:0 0 14px var(--glow)}.nav div{display:flex;gap:14px;flex-wrap:wrap;align-items:center}.nav a{color:var(--text);font-size:.9rem}.nav a:hover{color:var(--glow)}
+.btn{background:linear-gradient(135deg,var(--blue),var(--glow));color:#fff;border:0;border-radius:10px;padding:10px 18px;font-weight:700;cursor:pointer;transition:.2s;box-shadow:0 6px 22px #1f6bff44}.btn:hover{transform:translateY(-2px)}.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.g{background:transparent;border:1px solid var(--blue);box-shadow:none}.btn.d{background:#c81e3a}.btn.s{padding:5px 11px;font-size:.8rem}.w{width:100%}
+.card{background:linear-gradient(160deg,var(--card),var(--navy));border:1px solid var(--line);border-radius:16px;padding:18px;margin:12px 0}
+.g2,.g3,.g4{display:grid;gap:12px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g2>.card,.g3>.card,.g4>.card{margin:0}
+.st b{display:block;font-size:1.5rem}.mu{color:var(--muted)}.gl{color:var(--glow);text-shadow:0 0 20px #00b4ff88}.c{text-align:center}
+.hero{text-align:center;padding:60px 8px 30px}.hero h1{font-size:2.8rem;line-height:1.1}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+label{display:block;font-size:.82rem;color:var(--muted);margin-top:9px}input,select{width:100%;background:#050b22;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:9px 11px;margin-top:4px;font-size:.95rem}input:focus,select:focus{outline:0;border-color:var(--glow)}
+.auth{max-width:400px;margin:30px auto}.al{padding:11px 14px;border-radius:12px;margin:8px 0;border:1px solid}.ok{background:#0b2a22;border-color:var(--ok)}.er{background:#2c0e17;border-color:var(--err)}.wn{background:#2b2108;border-color:var(--warn)}
+.tb{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.88rem}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}th{color:var(--muted)}.p{color:var(--ok);font-weight:700}.n{color:var(--err);font-weight:700}
+.bd{padding:2px 9px;border-radius:99px;font-size:.74rem;background:#16285a}.pending{background:#4a3a0a}.processing{background:#0e3354}.approved,.completed,.active{background:#0b3a2a}.rejected,.suspended{background:#431322}
+.rw{float:right;background:#0a2a66;color:var(--glow);font-weight:800;border-radius:99px;padding:3px 11px}.bar{height:8px;background:#0a1a45;border-radius:9px;overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--glow));transition:width 1s linear}
+.md{position:fixed;inset:0;background:#000b;display:flex;align-items:center;justify-content:center;z-index:20;padding:14px}.md>div{background:var(--navy);border:1px solid var(--blue);border-radius:16px;padding:20px;width:min(480px,100%);text-align:center}
+.ad{height:200px;border-radius:12px;background:repeating-linear-gradient(45deg,#06102e,#06102e 14px,#0a1a45 14px,#0a1a45 28px);display:flex;align-items:center;justify-content:center;color:var(--muted)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}form.i{display:flex;gap:6px;flex-wrap:wrap;align-items:flex-end}form.i input,form.i select{width:auto;margin:0}
+@media(max-width:800px){.g2,.g3,.g4{grid-template-columns:1fr}.hero h1{font-size:2rem}}
+</style></head><body><div id="nav"></div><div class="wrap" id="app"></div>
+<script>
+/* ================= CONFIG — edit ads, tasks and settings here, then commit to GitHub ================= */
+const CONFIG={
+  contact:{whatsapp:"94700000000"},          // your WhatsApp number (country code, no +). Withdrawal details are sent here.
+  settings:{rate:300,min:100,bonus:0.10,maxAds:20,reviewHours:22,autoApprove:true},   // USD->LKR rate, min withdrawal USD, daily bonus USD, max ads/user/day, review time shown to users
+  // autoApprove:true = a withdrawal becomes "Approved" automatically after reviewHours. You then pay it (PayPal / bank). To STOP a suspicious one before that, put its CODE in rejected (auto-refund).
+  // Optional manual control: put a withdrawal CODE (e.g. "CM-AB12CD") in one of these lists and commit:
+  withdrawals:{approved:[],completed:[],rejected:[]},   // rejected = amount is refunded to the user's wallet automatically
+  tasks:[
+    // ad types: "video" (src = https video link) | "iframe" (src = https page) | "html" (src = ad embed code) | "none"
+    {id:1,title:"Watch a Standard Ad",reward:0.18,dur:15,limit:5,on:1,ad:{type:"none",src:""}},
+    {id:2,title:"Watch a Premium Ad",reward:0.28,dur:25,limit:5,on:1,ad:{type:"none",src:""}}
+  ]
+};
+/* =================================================================================================== */
+const AH="999154a3b725a01721036c118ae1c5e15b6764ad0837d88eb65399d3c880945a",$=s=>document.querySelector(s),K='clickme_v1';
+const def=()=>({users:{},tx:[],wd:[],views:[],tasks:CONFIG.tasks,set:CONFIG.settings,sess:null,ah:AH});
+let db=Object.assign(def(),JSON.parse(localStorage.getItem(K)||'{}'));db.tasks=CONFIG.tasks;db.set=CONFIG.settings;let msg='',tab='users',timer=null;
+const save=()=>localStorage.setItem(K,JSON.stringify(db)),r2=x=>Math.round(x*100)/100,E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sha=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+const M=(a,c='USD')=>c=='LKR'?'Rs '+Number(a).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}):'$'+Number(a).toFixed(2);
+const day=()=>new Date().toDateString(),me=()=>db.sess&&db.sess.u&&db.users[db.sess.u],adm=()=>db.sess&&db.sess.a;
+const TL={ad:'Ad reward',bonus:'Daily bonus',cin:'Conversion in',cout:'Conversion out',wd:'Withdrawal',ref:'Withdrawal refund',adj:'Admin adjustment'};
+function move(u,cur,amt,type,desc){const k=cur=='USD'?'usd':'lkr',usr=db.users[u],nb=r2(usr[k]+amt);if(nb<0)throw Error('Insufficient balance');usr[k]=nb;db.tx.unshift({id:Date.now()+Math.random(),u,cur,type,amt:r2(amt),bal:nb,desc,ts:Date.now(),d:day()});}
+const earned=(u,t)=>r2(db.tx.filter(x=>x.u==u&&(x.type=='ad'||x.type=='bonus')&&(!t||x.d==day())).reduce((s,x)=>s+x.amt,0));
+const go=h=>{location.hash=h},flash=(m,t='ok')=>{msg=`<div class="al ${t=='ok'?'ok':'er'}">${E(m)}</div>`};
+const A={
+async reg(e){e.preventDefault();const f=e.target,u=f.u.value.trim(),em=f.e.value.trim().toLowerCase(),p=f.p.value;
+ if(!/^[A-Za-z0-9_]{3,30}$/.test(u))return flash('Username: 3-30 letters/numbers/_','er'),R();if(!/^\S+@\S+\.\S+$/.test(em))return flash('Invalid email','er'),R();
+ if(p.length<8||p!=f.p2.value)return flash('Password 8+ chars and must match','er'),R();
+ if(u.toLowerCase()=='dexter_fx_'||Object.keys(db.users).some(x=>x.toLowerCase()==u.toLowerCase())||Object.values(db.users).some(x=>x.email==em))return flash('Username or email already used','er'),R();
+ const salt=crypto.randomUUID();db.users[u]={email:em,salt,hash:await sha(salt+p),status:'active',usd:0,lkr:0,bonus:'',created:Date.now()};db.sess={u};save();flash('Welcome to CLICK ME!');go('#dash');},
+async login(e){e.preventDefault();const u=e.target.u.value.trim(),p=e.target.p.value;
+  const x=db.users[u];if(!x||await sha(x.salt+p)!=x.hash)return flash('Invalid username or password','er'),R();
+ if(x.status!='active')return flash('Account suspended','er'),R();db.sess={u};save();go('#dash');},
+async forgot(e){e.preventDefault();const f=e.target,x=db.users[f.u.value.trim()];if(!x||x.email!=f.e.value.trim().toLowerCase()||f.p.value.length<8)return flash('Details do not match (new password 8+ chars)','er'),R();
+ x.hash=await sha(x.salt+f.p.value);save();flash('Password updated. Login now.');go('#login');},
+out(){db.sess=null;save();go('#home');},
+daily(){const u=me(),n=db.sess.u;if(u.bonus==day())return;u.bonus=day();move(n,'USD',db.set.bonus,'bonus','Daily bonus');save();flash('Daily bonus added!');R();},
+watch(id){const t=db.tasks.find(x=>x.id==id),n=db.sess.u,td=db.views.filter(v=>v.u==n&&v.d==day());
+ if(!t||!t.on)return;if(td.filter(v=>v.t==id).length>=t.limit)return alert('Daily limit reached');if(td.length>=db.set.maxAds)return alert('Daily ad limit reached');
+ let left=t.dur;const m=document.createElement('div');m.className='md';m.innerHTML=`<div><b id=s>Watch the full ad to earn ${M(t.reward)}</b>${adHtml(t.ad)}<div class=bar><i id=b></i></div><h2 id=t class=gl>${left}s</h2><button class="btn g w" id=x>Cancel</button></div>`;document.body.append(m);
+ const end=()=>{clearInterval(timer);m.remove()};$('#x').onclick=end;const st=Date.now();
+ timer=setInterval(()=>{left=Math.max(0,t.dur-Math.floor((Date.now()-st)/1000));$('#t').textContent=left+'s';$('#b').style.width=((t.dur-left)/t.dur*100)+'%';
+  if(left<=0){clearInterval(timer);if(document.hidden)return end();const key=n+':'+id+':'+st;if(db.views.some(v=>v.k==key))return end();db.views.push({k:key,u:n,t:id,d:day()});move(n,'USD',t.reward,'ad','Rewarded ad: '+t.title);save();end();flash('Reward '+M(t.reward)+' credited!');R();}},500);},
+conv(e){e.preventDefault();const f=e.target,n=db.sess.u,a=parseFloat(f.a.value),fr=f.c.value;if(!(a>0))return;
+ try{const to=fr=='USD'?'LKR':'USD',got=r2((fr=='USD'?a*db.set.rate:a/db.set.rate));move(n,fr,-a,'cout','Convert to '+to);move(n,to,got,'cin','Convert from '+fr);save();flash('Converted '+M(a,fr)+' to '+M(got,to));}catch(x){flash(x.message,'er')}R();},
+wd(e){e.preventDefault();const f=e.target,n=db.sess.u,a=parseFloat(f.a.value),c=f.c.value,usd=c=='USD'?a:a/db.set.rate;
+ try{if(!(a>0))throw Error('Enter a valid amount');if(usd<db.set.min)throw Error('Minimum withdrawal is '+M(db.set.min)+' ('+M(db.set.min*db.set.rate,'LKR')+')');
+  const pp=f.m.value=='PayPal';if(pp){if(c!='USD')throw Error('PayPal withdrawals are USD only');if(!/^\S+@\S+\.\S+$/.test(f.acc.value.trim()))throw Error('Enter a valid PayPal email');}else if(!/^[0-9A-Za-z-]{5,34}$/.test(f.acc.value))throw Error('Invalid account number');
+  move(n,c,-a,'wd','Withdrawal request');db.wd.unshift({id:Date.now(),u:n,cur:c,amt:a,method:f.m.value,holder:f.h.value.trim(),bank:pp?'PayPal':f.bk.value.trim(),acc:f.acc.value.trim(),branch:pp?'-':f.br.value.trim(),code:'CM-'+Math.random().toString(36).slice(2,8).toUpperCase(),status:'pending',note:'',ts:Date.now()});save();flash('Withdrawal submitted. It will be approved in about '+db.set.reviewHours+' hours. Tap Send via WhatsApp in the history.');}catch(x){flash(x.message,'er')}R();},
+pm(f){const pp=f.m.value=='PayPal';f.querySelectorAll('.bk').forEach(l=>{l.style.display=pp?'none':'';l.querySelector('input').required=!pp});document.getElementById('al').textContent=pp?'PayPal email':'Account number';if(pp)f.c.value='USD';},
+susp(u){db.users[u].status=db.users[u].status=='active'?'suspended':'active';save();R();},
+adj(e,u){e.preventDefault();const f=e.target,a=parseFloat(f.a.value);try{move(u,f.c.value,(f.s.value=='-'?-1:1)*a,'adj','Admin: '+f.r.value);save();flash('Adjusted');}catch(x){flash(x.message,'er')}R();},
+wds(id,s){const w=db.wd.find(x=>x.id==id);if(!w||['rejected','completed'].includes(w.status))return;w.status=s;if(s=='rejected')move(w.u,w.cur,w.amt,'ref','Refund withdrawal');save();R();},
+task(e,id){e.preventDefault();const f=e.target,o={title:f.t.value,reward:parseFloat(f.rw.value),dur:parseInt(f.d.value),limit:parseInt(f.l.value),on:f.o.checked?1:0};if(!(o.reward>0&&o.dur>=5&&o.limit>0))return;
+ if(id)Object.assign(db.tasks.find(x=>x.id==id),o);else db.tasks.push({id:Date.now(),...o});save();flash('Saved');R();},
+sets(e){e.preventDefault();const f=e.target;db.set={rate:+f.rate.value,min:+f.min.value,bonus:+f.bonus.value,maxAds:+f.max.value};save();flash('Settings saved');R();},
+async apw(e){e.preventDefault();const f=e.target;if(f.p.value.length<10)return flash('10+ chars','er'),R();db.ah=await sha('clickme:'+f.p.value);save();flash('Admin password changed');R();},
+reset(){if(confirm('Delete ALL data in this browser?')){localStorage.removeItem(K);location.reload();}}
+};
+const adHtml=a=>{a=a||{};const f=(x)=>`<iframe style="width:100%;height:200px;border:0;border-radius:12px" ${x}></iframe>`;
+ if(a.type=='video'&&a.src)return `<video src="${E(a.src)}" autoplay muted playsinline style="width:100%;height:200px;border-radius:12px;background:#000"></video>`;
+ if(a.type=='iframe'&&a.src)return f(`src="${E(a.src)}" sandbox="allow-scripts allow-popups allow-same-origin"`);
+ if(a.type=='html'&&a.src)return f(`srcdoc="${E(a.src)}" sandbox="allow-scripts allow-popups"`);
+ return '<div class=ad>Rewarded advertisement</div>';};
+const waLink=w=>`https://wa.me/${CONFIG.contact.whatsapp}?text=`+encodeURIComponent(`Withdrawal request\nCode: ${w.code}\nUser: ${w.u}\nAmount: ${w.amt} ${w.cur}\nMethod: ${w.method}\nHolder: ${w.holder}\nBank: ${w.bank}\nBranch: ${w.branch}\nAccount: ${w.acc}`);
+const WL=CONFIG.settings.withdrawals||CONFIG.withdrawals,stOf=w=>WL.rejected.includes(w.code)?'rejected':WL.completed.includes(w.code)?'completed':WL.approved.includes(w.code)?'approved':(CONFIG.settings.autoApprove&&Date.now()-w.ts>=db.set.reviewHours*36e5)?'approved':'pending';
+const eta=w=>{const h=db.set.reviewHours-(Date.now()-w.ts)/36e5;return h>0?'Approval in ~'+Math.ceil(h)+'h':'Under review'};
+function sync(){const n=db.sess&&db.sess.u;if(!n)return;let ch=0;db.wd.filter(w=>w.u==n).forEach(w=>{const s=stOf(w);if(w.status!=s){w.status=s;ch=1}if(s=='rejected'&&!w.rf){w.rf=1;move(n,w.cur,w.amt,'ref','Refund '+w.code);ch=1}});if(ch)save();}
+const bd=s=>`<span class="bd ${s}">${s}</span>`,txRows=l=>l.map(x=>`<tr><td>${new Date(x.ts).toLocaleString()}</td><td>${E(x.u)}</td><td>${TL[x.type]}</td><td class="${x.amt>=0?'p':'n'}">${(x.amt>=0?'+':'')+M(x.amt,x.cur)}</td><td>${M(x.bal,x.cur)}</td></tr>`).join('')||'<tr><td colspan=5 class=mu>None</td></tr>';
+function R(){const h=(location.hash||'#home').slice(1),u=me(),n=db.sess&&db.sess.u,ad=adm();clearInterval(timer);sync();
+ $('#nav').innerHTML=`<div class=nav><a class=logo href="#home">CLICK<b>ME</b></a><div>${u?['dash|Dashboard','earn|Earn','wallet|Wallet','withdraw|Withdraw','tx|Transactions'].map(x=>`<a href="#${x.split('|')[0]}">${x.split('|')[1]}</a>`).join('')+'<a onclick="A.out()">Logout</a>':'<a href="#login">Login</a><a class="btn s" href="#register">Register</a>'}</div></div>`;
+ const priv=['dash','earn','wallet','withdraw','tx'];let o='';
+ if(priv.includes(h)&&!u){return go('#login');}if(u&&u.status!='active'){db.sess=null;return go('#login');}
+ const m=msg;msg='';o=m;
+ if(h=='home')o+=`<div class=hero><h1>Watch ads. <span class=gl>Earn rewards.</span></h1><p class=mu>Earn in USD and LKR, convert instantly and request withdrawals.</p><div class="row" style="justify-content:center">${u?'<a class=btn href="#earn">Start earning</a>':'<a class=btn href="#register">Create account</a><a class="btn g" href="#login">Login</a>'}</div></div>`;
+ else if(h=='login')o+=`<div class="card auth"><h2>Login</h2><form onsubmit="A.login(event)"><label>Username<input name=u required></label><label>Password<input type=password name=p required></label><br><button class="btn w">Login</button></form><p class="c mu"><a href="#forgot">Forgot password?</a> · <a href="#register">Register</a></p></div>`;
+ else if(h=='register')o+=`<div class="card auth"><h2>Create account</h2><form onsubmit="A.reg(event)"><label>Username<input name=u required></label><label>Email<input type=email name=e required></label><label>Password<input type=password name=p required></label><label>Confirm password<input type=password name=p2 required></label><br><button class="btn w">Register</button></form></div>`;
+ else if(h=='forgot')o+=`<div class="card auth"><h2>Reset password</h2><form onsubmit="A.forgot(event)"><label>Username<input name=u required></label><label>Registered email<input type=email name=e required></label><label>New password<input type=password name=p required></label><br><button class="btn w">Reset</button></form></div>`;
+ else if(h=='dash')o+=`<h1>Hello, <span class=gl>${E(n)}</span></h1><div class=g4><div class="card st"><span class=mu>USD balance</span><b>${M(u.usd)}</b></div><div class="card st"><span class=mu>LKR balance</span><b>${M(u.lkr,'LKR')}</b></div><div class="card st"><span class=mu>Today's earnings</span><b>${M(earned(n,1))}</b></div><div class="card st"><span class=mu>Total earnings</span><b>${M(earned(n))}</b></div><div class="card st"><span class=mu>Completed ads</span><b>${db.views.filter(v=>v.u==n).length}</b></div></div>
+ <div class=g2 style="margin-top:12px"><div class=card><h3>Recent transactions</h3><div class=tb><table><tr><th>Date</th><th>User</th><th>Type</th><th>Amount</th><th>Balance</th></tr>${txRows(db.tx.filter(x=>x.u==n).slice(0,6))}</table></div></div><div class=card><h3>Withdrawal history</h3><div class=tb><table><tr><th>Date</th><th>Amount</th><th>Status</th></tr>${db.wd.filter(w=>w.u==n).slice(0,6).map(w=>`<tr><td>${new Date(w.ts).toLocaleDateString()}</td><td>${M(w.amt,w.cur)}</td><td>${bd(w.status)}</td></tr>`).join('')||'<tr><td colspan=3 class=mu>None</td></tr>'}</table></div></div></div>`;
+ else if(h=='earn'){const td=db.views.filter(v=>v.u==n&&v.d==day());o+=`<h1>Earn rewards</h1><div class="al wn">Static GitHub version: ad completion is timer-based inside your browser (not provider-verified).</div><div class="card row" style="justify-content:space-between"><div><h3>Daily bonus</h3><span class=mu>${M(db.set.bonus)} once per day</span></div><button class=btn onclick="A.daily()" ${u.bonus==day()?'disabled':''}>${u.bonus==day()?'Claimed today':'Claim bonus'}</button></div><h2>Available tasks</h2><div class=g3>${db.tasks.filter(t=>t.on).map(t=>{const l=t.limit-td.filter(v=>v.t==t.id).length;return `<div class=card><span class=rw>${M(t.reward)}</span><h3>${E(t.title)}</h3><p class=mu>${t.dur}s · ${Math.max(0,l)} left today</p><button class="btn w" onclick="A.watch(${t.id})" ${l<=0?'disabled':''}>${l<=0?'Done for today':'Watch ad'}</button></div>`}).join('')}</div><h2>Completed tasks</h2><div class="card tb"><table><tr><th>Date</th><th>User</th><th>Type</th><th>Amount</th><th>Balance</th></tr>${txRows(db.tx.filter(x=>x.u==n&&x.type=='ad').slice(0,15))}</table></div>`;}
+ else if(h=='wallet')o+=`<h1>Wallet</h1><div class=g2><div class="card st"><span class=mu>USD wallet</span><b>${M(u.usd)}</b></div><div class="card st"><span class=mu>LKR wallet</span><b>${M(u.lkr,'LKR')}</b></div></div><div class=card><h3>Convert</h3><p class=mu>1 USD = ${db.set.rate} LKR</p><form class=i onsubmit="A.conv(event)"><select name=c><option>USD</option><option>LKR</option></select><input name=a placeholder="Amount" required><button class=btn>Convert</button></form></div><div class="card tb"><table><tr><th>Date</th><th>User</th><th>Type</th><th>Amount</th><th>Balance</th></tr>${txRows(db.tx.filter(x=>x.u==n).slice(0,10))}</table></div>`;
+ else if(h=='withdraw')o+=`<h1>Withdraw</h1><p class=mu>Minimum ${M(db.set.min)} (or LKR equivalent). Methods: Bank Transfer (USD or LKR) or PayPal (USD). Approval takes about ${db.set.reviewHours} hours. After submitting, tap “Send via WhatsApp” in the history to send your payment details to the owner.</p><form class="card g2" onsubmit="A.wd(event)"><label>Currency<select name=c><option>USD</option><option>LKR</option></select></label><label>Amount<input name=a required></label><label>Payment method<select name=m onchange="A.pm(this.form)"><option>Bank Transfer</option><option>PayPal</option></select></label><label>Account holder name<input name=h required></label><label class=bk>Bank name<input name=bk required></label><label><span id=al>Account number</span><input name=acc required></label><label class=bk>Branch<input name=br required></label><div><br><button class="btn w">Request withdrawal</button></div></form><div class="card tb"><h3>History</h3><table><tr><th>Code</th><th>Date</th><th>Amount</th><th>Bank</th><th>Status</th><th></th></tr>${db.wd.filter(w=>w.u==n).map(w=>`<tr><td>${E(w.code)}</td><td>${new Date(w.ts).toLocaleDateString()}</td><td>${M(w.amt,w.cur)}</td><td>${E(w.bank)}</td><td>${bd(w.status)}${w.status=='pending'?'<br><span class=mu>'+eta(w)+'</span>':''}</td><td><a target=_blank rel=noopener href="${waLink(w)}">Send via WhatsApp</a></td></tr>`).join('')||'<tr><td colspan=6 class=mu>None</td></tr>'}</table></div>`;
+ else if(h=='tx')o+=`<h1>Transactions</h1><div class="card tb"><table><tr><th>Date</th><th>User</th><th>Type</th><th>Amount</th><th>Balance</th></tr>${txRows(db.tx.filter(x=>x.u==n))}</table></div>`;
+  else o+='<h1>Not found</h1>';
+ $('#app').innerHTML=o;}
+addEventListener('hashchange',R);R();
+</script></body></html>
