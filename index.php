@@ -1,20 +1,18 @@
 <?php
-$title = 'Earn by watching ads';
-require_once __DIR__ . '/includes/header.php';
-$users = q('SELECT COUNT(*) c FROM users')->fetch()['c'];
+require_once __DIR__ . '/../includes/auth.php';
+if (!empty($_SESSION['admin_id']) && q('SELECT 1 FROM admin_users WHERE id=?', [$_SESSION['admin_id']])->fetch()) redirect('dashboard.php');
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    csrf_check();
+    $r = attempt_login(trim($_POST['username'] ?? ''), (string)($_POST['password'] ?? ''), true);
+    if ($r === 'admin') redirect('dashboard.php');
+    flash(substr($r, 1), 'err'); redirect('index.php');
+}
+$title = 'Admin login'; $isAdminPage = true;
+require __DIR__ . '/../includes/header.php';
 ?>
-<section class="hero">
-  <h1>Watch ads. <span class="glow">Earn real rewards.</span></h1>
-  <p>CLICK ME pays you only for <b>verified</b> rewarded-ad completions. Hold balances in USD and LKR, convert instantly, and withdraw to your bank.</p>
-  <div class="row center">
-    <?php if (empty($_SESSION['user_id'])): ?><a class="btn" href="register.php">Create free account</a><a class="btn ghost" href="login.php">Login</a>
-    <?php else: ?><a class="btn" href="earn.php">Start earning</a><?php endif; ?>
-  </div>
-</section>
-<section class="grid3">
-  <div class="card"><h3>Verified rewards</h3><p class="muted">Every reward is confirmed by the ad provider's server-side callback. No fake clicks, no duplicates.</p></div>
-  <div class="card"><h3>Two wallets</h3><p class="muted">Separate USD and LKR balances with live conversion at the current exchange rate.</p></div>
-  <div class="card"><h3>Bank withdrawals</h3><p class="muted">Request withdrawals from <?= money(setting('min_withdrawal_usd', 200)) ?> and track every status.</p></div>
-</section>
-<p class="center muted"><?= number_format($users) ?> members joined</p>
-<?php require __DIR__ . '/includes/footer.php';
+<div class="auth card"><h2>Administrator login</h2>
+<form method="post"><?= csrf_field() ?>
+<label>Admin username<input name="username" required autofocus></label>
+<label>Password<input type="password" name="password" required></label>
+<button class="btn full">Login</button></form></div>
+<?php require __DIR__ . '/../includes/footer.php';

@@ -1,32 +1,23 @@
 <?php
-require_once __DIR__ . '/includes/auth.php';
-$u = require_login(); $uid = (int)$u['id'];
-$title = 'Dashboard';
-$usd = wallet_balance($uid, 'USD'); $lkr = wallet_balance($uid, 'LKR');
-$done = q("SELECT COUNT(*) c FROM ad_views WHERE user_id=? AND status='completed'", [$uid])->fetch()['c'];
-$tx = q('SELECT * FROM transactions WHERE user_id=? ORDER BY id DESC LIMIT 8', [$uid])->fetchAll();
-$wd = q('SELECT * FROM withdrawals WHERE user_id=? ORDER BY id DESC LIMIT 5', [$uid])->fetchAll();
-require __DIR__ . '/includes/header.php';
+require_once __DIR__ . '/../includes/auth.php'; $adm = require_admin();
+$title = 'Admin dashboard'; $isAdminPage = true;
+$s = fn($sql) => q($sql)->fetch();
+$users = $s('SELECT COUNT(*) c, SUM(status="suspended") sus, SUM(DATE(created_at)=CURDATE()) today FROM users');
+$bal = $s("SELECT COALESCE(SUM(CASE WHEN currency='USD' THEN balance END),0) usd, COALESCE(SUM(CASE WHEN currency='LKR' THEN balance END),0) lkr FROM wallets");
+$wd = $s("SELECT SUM(status='pending') p, SUM(status='processing') pr, COALESCE(SUM(CASE WHEN status='completed' THEN usd_value END),0) paid FROM withdrawals");
+$ads = $s("SELECT COUNT(*) c, COALESCE(SUM(reward_usd),0) r, SUM(DATE(completed_at)=CURDATE()) t FROM ad_views WHERE status='completed'");
+require __DIR__ . '/../includes/header.php';
 ?>
-<h1>Hello, <span class="glow"><?= e($u['username']) ?></span></h1>
+<h1>Admin dashboard</h1>
+<?php if (setting('ad_test_mode') === '1'): ?><div class="alert warn">Ad test mode is ON. Turn it off in Settings before going live.</div><?php endif; ?>
 <section class="grid4">
-  <div class="card stat"><span class="muted">USD balance</span><b><?= money($usd) ?></b></div>
-  <div class="card stat"><span class="muted">LKR balance</span><b><?= money($lkr, 'LKR') ?></b></div>
-  <div class="card stat"><span class="muted">Today's earnings</span><b><?= money(today_earned($uid)) ?></b></div>
-  <div class="card stat"><span class="muted">Total earnings</span><b><?= money(total_earned($uid)) ?></b></div>
-  <div class="card stat"><span class="muted">Completed ads</span><b><?= (int)$done ?></b></div>
+<div class="card stat"><span class="muted">Users</span><b><?= (int)$users['c'] ?></b><small><?= (int)$users['today'] ?> today &middot; <?= (int)$users['sus'] ?> suspended</small></div>
+<div class="card stat"><span class="muted">Total USD held</span><b><?= money($bal['usd']) ?></b></div>
+<div class="card stat"><span class="muted">Total LKR held</span><b><?= money($bal['lkr'], 'LKR') ?></b></div>
+<div class="card stat"><span class="muted">Ads completed</span><b><?= (int)$ads['c'] ?></b><small><?= (int)$ads['t'] ?> today</small></div>
+<div class="card stat"><span class="muted">Rewards paid</span><b><?= money($ads['r']) ?></b></div>
+<div class="card stat"><span class="muted">Pending withdrawals</span><b><?= (int)$wd['p'] ?></b><small><?= (int)$wd['pr'] ?> processing</small></div>
+<div class="card stat"><span class="muted">Withdrawn (completed)</span><b><?= money($wd['paid']) ?></b></div>
+<div class="card stat"><span class="muted">Exchange rate</span><b>1 USD = <?= number_format(rate(), 2) ?> LKR</b></div>
 </section>
-<div class="row"><a class="btn" href="earn.php">Earn now</a><a class="btn ghost" href="wallet.php">Wallet</a><a class="btn ghost" href="withdraw.php">Withdraw</a></div>
-<div class="grid2">
-<section class="card"><h3>Recent transactions</h3>
-<?php if (!$tx) echo '<p class="muted">No transactions yet.</p>'; else { ?>
-<div class="tbl"><table><tr><th>Date</th><th>Type</th><th>Amount</th></tr>
-<?php foreach ($tx as $t): ?><tr><td><?= e(date('M d, H:i', strtotime($t['created_at']))) ?></td><td><?= e(type_label($t['type'])) ?></td><td class="<?= $t['amount'] >= 0 ? 'pos' : 'neg' ?>"><?= ($t['amount'] >= 0 ? '+' : '') . money($t['amount'], $t['currency']) ?></td></tr><?php endforeach; ?></table></div><?php } ?>
-<a href="transactions.php">View all &rarr;</a></section>
-<section class="card"><h3>Withdrawal history</h3>
-<?php if (!$wd) echo '<p class="muted">No withdrawals yet.</p>'; else { ?>
-<div class="tbl"><table><tr><th>Date</th><th>Amount</th><th>Status</th></tr>
-<?php foreach ($wd as $w): ?><tr><td><?= e(date('M d', strtotime($w['created_at']))) ?></td><td><?= money($w['amount'], $w['currency']) ?></td><td><?= status_badge($w['status']) ?></td></tr><?php endforeach; ?></table></div><?php } ?>
-<a href="withdraw.php">View all &rarr;</a></section>
-</div>
-<?php require __DIR__ . '/includes/footer.php';
+<?php require __DIR__ . '/../includes/footer.php';
